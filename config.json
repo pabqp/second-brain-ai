@@ -1,0 +1,36 @@
+{
+  "openrouter_api_key": "",
+  "obsidian_vault_path": "",
+  "openrouter_model": "auto",
+  "openrouter_fallback_model": "nvidia/nemotron-3.5-lightning:free",
+  "flask_host": "127.0.0.1",
+  "flask_port": 5000,
+  "flask_debug": false,
+  "allow_non_local_bind": false,
+  "ai_max_tokens": 2048,
+  "ai_temperature": 0.3,
+  "embeddings_backend": "auto",
+  "automations": {
+    "auto_index_on_change": true,
+    "auto_daily_note": false,
+    "auto_weekly_review": false,
+    "auto_connection_scan": true,
+    "auto_snapshot": true
+  },
+  "search_settings": {
+    "enable_semantic": true,
+    "hybrid_weight_fts": 0.65,
+    "hybrid_weight_semantic": 0.35,
+    "max_rag_chunks": 8,
+    "max_rag_chars": 12000
+  },
+  "permission_settings": {
+    "auto_allow_safe_drafts": true,
+    "require_confirm_overwrite": true,
+    "require_confirm_destructive": true
+  },
+  "daily_settings": {
+    "folder": "Diario",
+    "template_path": "Plantillas/Daily Note.md"
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECOND BRAIN AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v=asset_version) }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css', v=asset_version) }}" />
+</head>
+<body class="mono-body">
+  <div class="mono-shell">
+    <!-- Minimalist Monochrome Top Bar -->
+    <header class="mono-topbar">
+      <div class="mono-brand">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z" />
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+        </span>
+        <span class="brand-name">SECOND BRAIN</span>
+        <span class="vault-dot-wrap" id="vault-status-pill" title="Estado de la bóveda">
+          <span class="status-dot" id="vault-status-dot"></span>
+          <span class="vault-label" id="vault-status-text"></span>
+        </span>
+      </div>
+
+      <nav class="mono-actions" aria-label="Navegación principal">
+        <button id="pending-conf-pill" class="mono-pill warn hidden" type="button">
+          <span id="pending-conf-count">0</span> por aprobar
+        </button>
+        <button class="mono-nav-btn active" data-stage="home" type="button">Inicio</button>
+        <button class="mono-nav-btn" data-stage="map" type="button">Mapa</button>
+        <button class="mono-nav-btn" data-stage="stats" type="button">Estadísticas</button>
+        <button id="open-vault-drawer-btn" class="mono-nav-btn" type="button">
+          Bóveda <span id="note-count-badge" class="mono-count">0</span>
+        </button>
+        <button id="open-tools-modal-btn" class="mono-nav-btn" type="button">Herramientas</button>
+        <button id="open-settings-modal-btn" class="mono-nav-btn" type="button">Ajustes</button>
+      </nav>
+    </header>
+
+    <!-- View 1: Single Minimalist Capture & Ask Stage -->
+    <main id="stage-home" class="mono-stage">
+      <div class="stage-inner">
+        <div class="stage-heading">
+          <h1 class="stage-title">Tu segundo cerebro</h1>
+          <p id="stage-date" class="stage-subtitle">Añade texto, voz, PDFs, imágenes, audio, vídeo o webs. Busca en internet o pregunta a tus notas.</p>
+        </div>
+
+        <section id="omnibox-card" class="omnibox-card" aria-label="Entrada universal">
+          <div id="drop-overlay" class="drop-overlay hidden">Suelta el archivo aquí</div>
+
+          <textarea
+            id="omni-input"
+            class="omni-textarea"
+            rows="3"
+            placeholder="Escribe, dicta por voz, busca un tema en internet, pega una URL o suelta archivos..."
+          ></textarea>
+
+          <div id="omni-attachments" class="omni-attachments hidden"></div>
+
+          <div id="voice-status-bar" class="voice-status-bar hidden">
+            <div class="voice-wave" aria-hidden="true">
+              <span class="vbar"></span><span class="vbar"></span><span class="vbar"></span><span class="vbar"></span><span class="vbar"></span>
+            </div>
+            <span id="voice-status-text" class="voice-status-text">Escuchando... se detendrá al terminar de hablar</span>
+            <button id="voice-stop-manual" class="btn-mono-ghost btn-xs" type="button">Terminar</button>
+          </div>
+
+          <div class="omni-footer">
+            <div class="omni-left-tools">
+              <button id="voice-btn" class="btn-mono-ghost" type="button" title="Dictar por voz con detección automática de silencio">
+                <span class="mic-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </span>
+                <span id="voice-btn-label">Dictar</span>
+              </button>
+
+              <label class="btn-mono-ghost file-upload-label" title="Adjuntar PDF, imagen, audio, vídeo, Office o texto">
+                <span>+ Archivo</span>
+                <input id="omni-file-input" type="file" hidden />
+              </label>
+
+              <select id="omni-chat-mode" class="mono-mini-select" title="Modo al preguntar">
+                <option value="agent">Agente</option>
+                <option value="rag">Solo notas (RAG)</option>
+              </select>
+
+              <select id="omni-model-select" class="mono-mini-select omni-model-select" title="Seleccionar modelo de IA (Automático elige el mejor gratuito por tarea)">
+                <option value="auto">IA: Automático (Mejor)</option>
+              </select>
+            </div>
+
+            <div class="omni-right-actions">
+              <button id="omni-stop-btn" class="btn-mono-outline hidden" type="button">Detener</button>
+              <button id="omni-web-btn" class="btn-mono-outline" type="button" title="Buscar conocimiento en internet y guardarlo en Obsidian">Buscar en Web</button>
+              <button id="omni-ask-btn" class="btn-mono-outline" type="button">Buscar / Preguntar</button>
+              <button id="omni-capture-btn" class="btn-mono-white" type="button">Estructurar</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="result-stage" class="result-stage hidden" aria-live="polite"></section>
+      </div>
+    </main>
+
+    <!-- View 2: Interactive Map & AI Relation Network -->
+    <main id="stage-map" class="mono-wide-stage hidden"></main>
+
+    <!-- View 3: Animated Multi-Visualization Statistics -->
+    <main id="stage-stats" class="mono-wide-stage hidden"></main>
+  </div>
+
+  <!-- Focused Modal -->
+  <div id="mono-modal" class="mono-modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="mono-modal-card" class="mono-modal-card">
+      <div class="mono-modal-header">
+        <h2 id="mono-modal-title">Panel</h2>
+        <button id="mono-modal-close" class="mono-close-btn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="mono-modal-body" class="mono-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Permission Confirmation Modal -->
+  <div id="confirm-modal" class="mono-modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="mono-modal-card">
+      <div class="mono-modal-header">
+        <h2>Confirmar acción</h2>
+        <button id="confirm-modal-close" class="mono-close-btn" type="button">&times;</button>
+      </div>
+      <div id="confirm-modal-body" class="mono-modal-body"></div>
+      <div class="mono-modal-footer">
+        <button id="confirm-reject-btn" class="btn-mono-outline" type="button">Rechazar</button>
+        <button id="confirm-approve-btn" class="btn-mono-white" type="button">Aprobar y aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    window.__INITIAL_CONFIG__ = {{ initial_config | tojson }};
+    window.__INITIAL_STATUS__ = {{ initial_status | default({"total_notes": 0, "pending_confirmations": 0}) | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='js/chat.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='js/knowledge.js', v=asset_version) }}"></script>
+</body>
+</html>
