@@ -8,6 +8,10 @@ Sistema personal de gestión del conocimiento (**PKM — Personal Knowledge Mana
 
 ---
 
+<img width="1915" height="985" alt="image" src="https://github.com/user-attachments/assets/056ea614-ad69-4476-9eff-a779a18c6669" />
+
+---
+
 ## Tabla de contenidos
 
 - [Características principales](#características-principales)
